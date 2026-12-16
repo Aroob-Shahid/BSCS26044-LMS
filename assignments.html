@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments | ITU Connect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/assignments.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>ITU Connect</h2>
+            <p class="sidebar-subtitle">Learning Management System</p>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="courses.html">My Courses</a>
+                <a href="assignments.html" class="active">Assignments</a>
+                <a href="index.html#announcements">Announcements</a>
+                <a href="index.html#profile">My Profile</a>
+            </nav>
+
+            <a href="login.html" class="logout-link">Logout</a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Assignments</h1>
+                    <p>View, manage and track your academic assignments.</p>
+                </div>
+            </header>
+
+            <!-- Assignment Summary -->
+            <section class="assignment-summary">
+
+                <div class="assignment-summary-card">
+                    <h3>Total Assignments</h3>
+                    <p id="totalAssignments">0</p>
+                </div>
+
+                <div class="assignment-summary-card">
+                    <h3>Pending</h3>
+                    <p id="pendingAssignments">0</p>
+                </div>
+
+                <div class="assignment-summary-card">
+                    <h3>Completed</h3>
+                    <p id="completedAssignments">0</p>
+                </div>
+
+            </section>
+
+            <!-- Assignment List -->
+            <section class="dashboard-section">
+
+                <div class="assignment-heading">
+                    <h2>All Assignments</h2>
+
+                    <button type="button"
+                        class="add-course-btn"
+                        id="showAssignmentForm">
+                        + Add Assignment
+                    </button>
+                </div>
+
+                <div id="assignmentList" class="assignment-grid">
+
+                    <!-- Assignments will be displayed here -->
+
+                </div>
+
+            </section>
+
+            <!-- Add Assignment Form -->
+            <section class="dashboard-section"
+                id="assignmentFormSection"
+                style="display: none;">
+
+                <h2>Add a New Assignment</h2>
+
+                <div class="assignment-form-box">
+
+                    <form id="assignmentForm">
+
+                        <label for="assignmentTitle">
+                            Assignment Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="assignmentTitle"
+                            placeholder="Enter assignment title"
+                            required
+                        >
+
+                        <label for="assignmentCourse">
+                            Select Course
+                        </label>
+
+                        <select id="assignmentCourse" required>
+                            <option value="">Select a course</option>
+                            <option value="CS101">Programming Fundamentals</option>
+                            <option value="CS150">ICT and AI</option>
+                            <option value="MTH101">Calculus</option>
+                            <option value="ENG101">English</option>
+                        </select>
+
+                        <label for="assignmentDescription">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="assignmentDescription"
+                            rows="4"
+                            placeholder="Enter assignment description"
+                            required
+                        ></textarea>
+
+                        <label for="assignmentDueDate">
+                            Due Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="assignmentDueDate"
+                            required
+                        >
+
+                        <div class="form-buttons">
+
+                            <button type="submit">
+                                Save Assignment
+                            </button>
+
+                            <button type="button"
+                                class="cancel-btn"
+                                id="cancelAssignmentForm">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/assignments.js"></script>
+
+</body>
+</html>

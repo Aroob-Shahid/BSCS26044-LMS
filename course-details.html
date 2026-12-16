@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details | ITU Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>ITU Connect</h2>
+            <p class="sidebar-subtitle">Learning Management System</p>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="courses.html" class="active">My Courses</a>
+                <a href="index.html#assignments">Assignments</a>
+                <a href="index.html#announcements">Announcements</a>
+                <a href="index.html#profile">My Profile</a>
+            </nav>
+
+            <a href="login.html" class="logout-link">Logout</a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Course Details</h1>
+                    <p>View your course information and learning material.</p>
+                </div>
+            </header>
+
+            <!-- Selected Course Information -->
+            <section class="dashboard-section">
+
+                <div class="course-detail-box">
+
+                    <span class="course-code" id="courseCode">
+                        Course Code
+                    </span>
+
+                    <h2 id="courseName">Course Name</h2>
+
+                    <p id="courseDescription">
+                        Course description will appear here.
+                    </p>
+
+                    <p class="course-instructor" id="courseInstructor">
+                        Instructor:
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Course Overview -->
+            <section class="dashboard-section">
+
+                <h2>Course Overview</h2>
+
+                <div class="course-detail-box">
+
+                    <h3>Learning Information</h3>
+
+                    <p>
+                        This section contains information about the course,
+                        its learning objectives and academic content.
+                    </p>
+
+                    <h3>Course Materials</h3>
+
+                    <p>
+                        Lecture notes, presentations and other learning
+                        resources will be available here.
+                    </p>
+
+                    <h3>Assignments</h3>
+
+                    <p>
+                        You can view course-related assignments and
+                        submission details here.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <a href="courses.html" class="back-link">
+                ← Back to My Courses
+            </a>
+
+        </main>
+
+    </div>
+
+    <script src="js/course-details.js"></script>
+
+</body>
+</html>

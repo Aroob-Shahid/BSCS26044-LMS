@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses | ITU Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>ITU Connect</h2>
+            <p class="sidebar-subtitle">Learning Management System</p>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="courses.html" class="active">My Courses</a>
+                <a href="index.html#assignments">Assignments</a>
+                <a href="index.html#announcements">Announcements</a>
+                <a href="index.html#profile">My Profile</a>
+            </nav>
+
+            <a href="login.html" class="logout-link">Logout</a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>My Courses</h1>
+                    <p>View and manage your academic courses.</p>
+                </div>
+            </header>
+
+            <!-- Course List -->
+            <section class="dashboard-section">
+
+                <div class="course-heading">
+                    <h2>Available Courses</h2>
+
+                    <button type="button"
+                        class="add-course-btn"
+                        id="showFormBtn">
+                        + Add Course
+                    </button>
+                </div>
+
+                <div class="course-grid" id="courseList">
+
+                    <!-- Programming Fundamentals -->
+                    <div class="course-card">
+                        <span class="course-code">CS101</span>
+                        <h3>Programming Fundamentals</h3>
+                        <p>Learn programming concepts, problem solving and C++.</p>
+                        <p class="course-instructor">
+                            Instructor: Dr. Umar Suleman
+                        </p>
+                        <a href="course-details.html?code=CS101">
+                            View Details →
+                        </a>
+                    </div>
+
+                    <!-- ICT and AI -->
+                    <div class="course-card">
+                        <span class="course-code">CS150</span>
+                        <h3>ICT and AI</h3>
+                        <p>Explore information technology and artificial intelligence.</p>
+                        <p class="course-instructor">
+                            Instructor: Professor Sarfraz Raza
+                        </p>
+                        <a href="course-details.html?code=CS150">
+                            View Details →
+                        </a>
+                    </div>
+
+                    <!-- Calculus -->
+                    <div class="course-card">
+                        <span class="course-code">MTH101</span>
+                        <h3>Calculus</h3>
+                        <p>Study limits, derivatives and integration.</p>
+                        <p class="course-instructor">
+                            Instructor: Miss Zahra Zulfiqar
+                        </p>
+                        <a href="course-details.html?code=MTH101">
+                            View Details →
+                        </a>
+                    </div>
+
+                    <!-- English -->
+                    <div class="course-card">
+                        <span class="course-code">ENG101</span>
+                        <h3>English</h3>
+                        <p>Improve academic writing and communication skills.</p>
+                        <p class="course-instructor">
+                            Instructor: Abdul Aziz Mufti
+                        </p>
+                        <a href="course-details.html?code=ENG101">
+                            View Details →
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Add Course Form -->
+            <section class="dashboard-section course-form-section"
+                id="courseFormSection"
+                style="display: none;">
+
+                <h2>Add a New Course</h2>
+
+                <div class="course-form-box">
+
+                    <form id="addCourseForm">
+
+                        <label for="courseName">Course Name</label>
+                        <input
+                            type="text"
+                            id="courseName"
+                            placeholder="Enter course name"
+                            required
+                        >
+
+                        <label for="courseCode">Course Code</label>
+                        <input
+                            type="text"
+                            id="courseCode"
+                            placeholder="Enter course code"
+                            required
+                        >
+
+                        <label for="instructor">Instructor Name</label>
+                        <input
+                            type="text"
+                            id="instructor"
+                            placeholder="Enter instructor name"
+                            required
+                        >
+
+                        <label for="courseDescription">Course Description</label>
+                        <textarea
+                            id="courseDescription"
+                            placeholder="Enter course description"
+                            rows="4"
+                            required
+                        ></textarea>
+
+                        <div class="form-buttons">
+
+                            <button type="submit">
+                                Save Course
+                            </button>
+
+                            <button type="button"
+                                class="cancel-btn"
+                                id="cancelFormBtn">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/courses.js"></script>
+
+</body>
+</html>
