@@ -1,228 +1,129 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard | ITU Connect</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <div class="dashboard">
+    <div class="dashboard-container">
 
         <!-- Sidebar -->
         <aside class="sidebar">
-            <h2>ITU Connect</h2>
-            <p class="sidebar-subtitle">Learning Management System</p>
 
-            <nav>
-                <a href="#dashboard" class="active">Dashboard</a>
-                <a href="courses.html">My Courses</a>
+            <div class="sidebar-header">
+                <h2>ITU Connect</h2>
+                <p>Student Portal</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="active">Dashboard</a>
+                <a href="courses.html">Courses</a>
                 <a href="assignments.html">Assignments</a>
-                <a href="#announcements">Announcements</a>
-                <a href="#profile">My Profile</a>
             </nav>
 
-            <button id="logoutButton" class="logout-link">
-                Logout
-            </button>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutButton">Logout</a>
+            </div>
+
         </aside>
 
-        <!-- Main Content -->
+        <!-- Main Dashboard -->
         <main class="main-content">
 
-            <!-- Header -->
-            <header class="dashboard-header" id="dashboard">
+            <header class="dashboard-header">
                 <div>
-                    <h1 id="welcomeMessage">Welcome Back!</h1>
-                    <p>Here's an overview of your learning activities.</p>
+                    <h1 id="welcomeMessage">Welcome to ITU Connect</h1>
+                    <p>Here's an overview of your academic activities.</p>
                 </div>
-
-                <div class="student-avatar" id="studentAvatar">S</div>
             </header>
 
-            <!-- Summary Cards -->
-            <section class="summary-cards">
-
-                <div class="summary-card">
-                    <h3>Enrolled Courses</h3>
-                    <p class="number">4</p>
+            <!-- Profile -->
+            <section class="profile-section">
+                <div>
+                    <h2 id="profileName">Student</h2>
+                    <p id="profileEmail">Loading email...</p>
                 </div>
 
-                <div class="summary-card">
-                    <h3>Pending Assignments</h3>
-                    <p class="number">3</p>
+                <div id="studentAvatar" class="student-avatar">
+                    S
+                </div>
+            </section>
+
+            <!-- Overview Cards -->
+            <section class="overview-section">
+
+                <div class="section-header">
+                    <h2>Academic Overview</h2>
                 </div>
 
-                <div class="summary-card">
-                    <h3>Completed Assignments</h3>
-                    <p class="number">8</p>
+                <div class="overview-grid">
+
+                    <div class="overview-card">
+                        <h3>Enrolled Courses</h3>
+                        <p id="enrolledCoursesCount">0</p>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Total Assignments</h3>
+                        <p id="totalAssignmentsCount">0</p>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Pending Assignments</h3>
+                        <p id="pendingAssignmentsCount">0</p>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>Completed Assignments</h3>
+                        <p id="completedAssignmentsCount">0</p>
+                    </div>
+
                 </div>
 
             </section>
 
             <!-- Courses -->
-            <section class="dashboard-section" id="courses">
-                <h2>My Courses</h2>
+            <section class="courses-section">
 
-                <div class="course-grid">
-
-                    <div class="course-card">
-                        <span class="course-code">CS101</span>
-                        <h3>Programming Fundamentals</h3>
-                        <p>Introduction to programming and problem solving.</p>
-                        <a href="course-details.html?code=CS101">View Course</a>
-                    </div>
-
-                    <div class="course-card">
-                        <span class="course-code">CS150</span>
-                        <h3>ICT and AI</h3>
-                        <p>Understanding information technology and AI.</p>
-                        <a href="course-details.html?code=CS150">View Course</a>
-                    </div>
-
-                    <div class="course-card">
-                        <span class="course-code">MTH101</span>
-                        <h3>Calculus</h3>
-                        <p>Fundamental concepts of differential calculus.</p>
-                        <a href="course-details.html?code=MTH101">View Course</a>
-                    </div>
-
-                    <div class="course-card">
-                        <span class="course-code">ENG101</span>
-                        <h3>English</h3>
-                        <p>Communication and academic writing skills.</p>
-                        <a href="course-details.html?code=ENG101">View Course</a>
-                    </div>
-
+                <div class="section-header">
+                    <h2>My Courses</h2>
+                    <a href="courses.html">View All Courses</a>
                 </div>
+
+                <div id="dashboardCourseList" class="course-grid">
+                    <p>Loading courses...</p>
+                </div>
+
             </section>
 
             <!-- Assignments -->
-            <section class="dashboard-section" id="assignments">
-                <h2>Upcoming Assignments</h2>
+            <section class="assignments-section">
 
-                <div class="assignment-list">
-
-                    <div class="assignment-item">
-                        <div>
-                            <h3>Programming Task 03</h3>
-                            <p>Programming Fundamentals</p>
-                        </div>
-                        <span class="status pending">Pending</span>
-                    </div>
-
-                    <div class="assignment-item">
-                        <div>
-                            <h3>AI Research Report</h3>
-                            <p>ICT and AI</p>
-                        </div>
-                        <span class="status pending">Pending</span>
-                    </div>
-
-                    <div class="assignment-item">
-                        <div>
-                            <h3>Calculus Worksheet</h3>
-                            <p>Calculus</p>
-                        </div>
-                        <span class="status completed">Completed</span>
-                    </div>
-
+                <div class="section-header">
+                    <h2>Recent Assignments</h2>
+                    <a href="assignments.html">View All Assignments</a>
                 </div>
 
-                <p>
-                    <a href="assignments.html">Manage All Assignments</a>
-                </p>
+                <div id="dashboardAssignmentList">
+                    <p>Loading assignments...</p>
+                </div>
+
             </section>
-
-            <!-- Announcements -->
-            <section class="dashboard-section" id="announcements">
-                <h2>Latest Announcements</h2>
-
-                <div class="announcement">
-                    <h3>Assignment Submission Reminder</h3>
-                    <p>Please check your course assignments for upcoming deadlines.</p>
-                    <small>Sample announcement</small>
-                </div>
-
-                <div class="announcement">
-                    <h3>Welcome to ITU Connect</h3>
-                    <p>Use this platform to access your courses and learning activities.</p>
-                    <small>Sample announcement</small>
-                </div>
-            </section>
-
-            <!-- Profile -->
-            <section class="dashboard-section" id="profile">
-                <h2>Student Profile</h2>
-
-                <div class="announcement">
-                    <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
-                    <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
-                    <p><strong>University:</strong> Information Technology University</p>
-                    <p><strong>Role:</strong> Student</p>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer>
-                <p>ITU Connect | Student Learning Portal</p>
-            </footer>
 
         </main>
+
     </div>
 
-    <!-- Firebase Authentication -->
-    <script type="module">
-        import { auth } from "./js/firebase.js";
-
-        import {
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-        const welcomeMessage = document.getElementById("welcomeMessage");
-        const studentAvatar = document.getElementById("studentAvatar");
-        const profileName = document.getElementById("profileName");
-        const profileEmail = document.getElementById("profileEmail");
-        const logoutButton = document.getElementById("logoutButton");
-
-        // Check whether the student is logged in
-        onAuthStateChanged(auth, function(user) {
-
-            if (user) {
-                const name = user.displayName || "Student";
-
-                welcomeMessage.textContent = "Welcome Back, " + name + "!";
-                studentAvatar.textContent = name.charAt(0).toUpperCase();
-
-                profileName.textContent = name;
-                profileEmail.textContent = user.email || "Not available";
-
-            } else {
-                window.location.replace("login.html");
-            }
-
-        });
-
-        // Logout
-        logoutButton.addEventListener("click", async function() {
-
-            try {
-                const { signOut } = await import(
-                    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"
-                );
-
-                await signOut(auth);
-
-                window.location.href = "login.html";
-
-            } catch (error) {
-                alert("Logout failed: " + error.message);
-            }
-
-        });
-    </script>
+    <!-- Dashboard JavaScript -->
+    <script type="module" src="js/dashboard.js"></script>
 
 </body>
 </html>

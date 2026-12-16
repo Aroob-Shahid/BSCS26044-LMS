@@ -1,32 +1,37 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Course Details | ITU Connect</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <div class="dashboard">
+    <div class="dashboard-container">
 
         <!-- Sidebar -->
         <aside class="sidebar">
 
-            <h2>ITU Connect</h2>
-            <p class="sidebar-subtitle">Learning Management System</p>
+            <div class="sidebar-header">
+                <h2>ITU Connect</h2>
+                <p>Student Portal</p>
+            </div>
 
-            <nav>
+            <nav class="sidebar-nav">
                 <a href="index.html">Dashboard</a>
-                <a href="courses.html" class="active">My Courses</a>
-                <a href="index.html#assignments">Assignments</a>
-                <a href="index.html#announcements">Announcements</a>
-                <a href="index.html#profile">My Profile</a>
+                <a href="courses.html" class="active">Courses</a>
+                <a href="assignments.html">Assignments</a>
             </nav>
 
-            <a href="login.html" class="logout-link">Logout</a>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutButton">Logout</a>
+            </div>
 
         </aside>
 
@@ -36,74 +41,70 @@
             <header class="dashboard-header">
                 <div>
                     <h1>Course Details</h1>
-                    <p>View your course information and learning material.</p>
+                    <p>View information about your selected course.</p>
                 </div>
             </header>
 
-            <!-- Selected Course Information -->
-            <section class="dashboard-section">
+            <!-- Course Information -->
+            <section class="course-details-card">
 
-                <div class="course-detail-box">
+                <p id="courseCode">Loading course...</p>
 
-                    <span class="course-code" id="courseCode">
-                        Course Code
-                    </span>
+                <h2 id="courseName">Loading...</h2>
 
-                    <h2 id="courseName">Course Name</h2>
+                <p id="courseDescription">
+                    Please wait while course information loads.
+                </p>
 
-                    <p id="courseDescription">
-                        Course description will appear here.
-                    </p>
+                <p>
+                    <strong>Instructor:</strong>
+                    <span id="courseInstructor">Loading...</span>
+                </p>
 
-                    <p class="course-instructor" id="courseInstructor">
-                        Instructor:
-                    </p>
+            </section>
 
+            <!-- Course Assignments -->
+            <section class="courses-section">
+
+                <div class="section-header">
+                    <h2>Course Assignments</h2>
+                </div>
+
+                <div id="courseAssignments">
+                    <p>Loading assignments...</p>
                 </div>
 
             </section>
 
-            <!-- Course Overview -->
-            <section class="dashboard-section">
-
-                <h2>Course Overview</h2>
-
-                <div class="course-detail-box">
-
-                    <h3>Learning Information</h3>
-
-                    <p>
-                        This section contains information about the course,
-                        its learning objectives and academic content.
-                    </p>
-
-                    <h3>Course Materials</h3>
-
-                    <p>
-                        Lecture notes, presentations and other learning
-                        resources will be available here.
-                    </p>
-
-                    <h3>Assignments</h3>
-
-                    <p>
-                        You can view course-related assignments and
-                        submission details here.
-                    </p>
-
-                </div>
-
-            </section>
-
-            <a href="courses.html" class="back-link">
-                ← Back to My Courses
-            </a>
+            <a href="courses.html">← Back to Courses</a>
 
         </main>
 
     </div>
 
-    <script src="js/course-details.js"></script>
+    <!-- Course Details JavaScript -->
+    <script type="module" src="js/course-details.js"></script>
+
+    <!-- Logout -->
+    <script type="module">
+        import { auth } from "./js/firebase.js";
+
+        import {
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        document.getElementById("logoutButton").addEventListener("click", async function (event) {
+            event.preventDefault();
+
+            try {
+                await signOut(auth);
+                window.location.href = "login.html";
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Could not log out. Please try again.");
+            }
+        });
+    </script>
 
 </body>
 </html>

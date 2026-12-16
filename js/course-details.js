@@ -1,66 +1,129 @@
 
-// Get the course code from the URL
-const parameters = new URLSearchParams(window.location.search);
+import { auth, db } from "./firebase.js";
 
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const courseCodeElement = document.getElementById("courseCode");
+const courseNameElement = document.getElementById("courseName");
+const courseDescriptionElement = document.getElementById("courseDescription");
+const courseInstructorElement = document.getElementById("courseInstructor");
+const courseAssignmentsElement = document.getElementById("courseAssignments");
+
+const parameters = new URLSearchParams(window.location.search);
 const selectedCode = parameters.get("code");
 
-// Store course information
-const courses = {
+async function loadCourseDetails() {
 
-    CS101: {
-        name: "Programming Fundamentals",
-        instructor: "Dr. Umar Suleman",
-        description: "Learn programming concepts, problem solving and C++."
-    },
-
-    CS150: {
-        name: "ICT and AI",
-        instructor: "Professor Sarfraz Raza",
-        description: "Explore information technology and artificial intelligence."
-    },
-
-    MTH101: {
-        name: "Calculus",
-        instructor: "Miss Zahra Zulfiqar",
-        description: "Study limits, derivatives and integration."
-    },
-
-    ENG101: {
-        name: "English",
-        instructor: "Abdul Aziz Mufti",
-        description: "Improve academic writing and communication skills."
+    if (!selectedCode) {
+        courseNameElement.textContent = "Course Not Found";
+        courseDescriptionElement.textContent = "No course code was provided.";
+        courseCodeElement.textContent = "";
+        courseInstructorElement.textContent = "";
+        courseAssignmentsElement.textContent = "";
+        return;
     }
 
-};
+    const courseQuery = query(
+        collection(db, "courses"),
+        where("code", "==", selectedCode)
+    );
 
-// Find the selected course
-const selectedCourse = courses[selectedCode];
+    const courseSnapshot = await getDocs(courseQuery);
 
-// Display the course information
-if (selectedCourse) {
+    if (courseSnapshot.empty) {
+        courseCodeElement.textContent = "";
+        courseNameElement.textContent = "Course Not Found";
+        courseDescriptionElement.textContent =
+            "The selected course does not exist.";
+        courseInstructorElement.textContent = "";
+        courseAssignmentsElement.textContent = "";
+        return;
+    }
 
-    document.getElementById("courseCode").textContent = selectedCode;
+    const course = courseSnapshot.docs[0].data();
 
-    document.getElementById("courseName").textContent =
-        selectedCourse.name;
+    courseCodeElement.textContent = course.code;
+    courseNameElement.textContent = course.name;
+    courseDescriptionElement.textContent =
+        course.description || "No description available.";
+    courseInstructorElement.textContent = course.instructor;
 
-    document.getElementById("courseDescription").textContent =
-        selectedCourse.description;
-
-    document.getElementById("courseInstructor").textContent =
-        "Instructor: " + selectedCourse.instructor;
-
-} else {
-
-    // Display an error if the course does not exist
-    document.getElementById("courseCode").textContent = "";
-
-    document.getElementById("courseName").textContent =
-        "Course Not Found";
-
-    document.getElementById("courseDescription").textContent =
-        "The selected course could not be found.";
-
-    document.getElementById("courseInstructor").textContent = "";
-
+    await loadCourseAssignments(course.code);
 }
+
+async function loadCourseAssignments(code) {
+
+    courseAssignmentsElement.innerHTML = "";
+
+    const assignmentQuery = query(
+        collection(db, "assignments"),
+        where("courseCode", "==", code)
+    );
+
+    const assignmentSnapshot = await getDocs(assignmentQuery);
+
+    if (assignmentSnapshot.empty) {
+        courseAssignmentsElement.textContent =
+            "There are no assignments for this course yet.";
+        return;
+    }
+
+    assignmentSnapshot.forEach(function (assignmentDocument) {
+
+        const assignment = assignmentDocument.data();
+
+        const card = document.createElement("div");
+        card.className = "assignment-card";
+
+        const title = document.createElement("h3");
+        title.textContent = assignment.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+            assignment.description || "No description available.";
+
+        const deadline = document.createElement("p");
+        deadline.textContent =
+            "Due Date: " + (assignment.dueDate || "Not specified");
+
+        const status = document.createElement("p");
+        status.textContent =
+            "Status: " + (assignment.status || "Pending");
+
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(deadline);
+        card.appendChild(status);
+
+        courseAssignmentsElement.appendChild(card);
+    });
+}
+
+onAuthStateChanged(auth, async function (user) {
+
+    if (!user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    try {
+        await loadCourseDetails();
+    } catch (error) {
+        console.error("Error loading course details:", error);
+
+        courseNameElement.textContent = "Unable to Load Course";
+        courseDescriptionElement.textContent =
+            "Please check your Firestore database and try again.";
+        courseAssignmentsElement.textContent =
+            "Assignments could not be loaded.";
+    }
+});

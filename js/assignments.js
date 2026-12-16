@@ -1,226 +1,259 @@
 
-// Sample assignment data
-let assignments = [
+import { auth, db } from "./firebase.js";
 
-    {
-        id: 1,
-        title: "C++ Programming Task",
-        course: "CS101",
-        description: "Complete the programming exercises using C++.",
-        dueDate: "2026-12-20",
-        completed: false
-    },
+import {
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    where,
+    doc,
+    updateDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    {
-        id: 2,
-        title: "AI Research Report",
-        course: "CS150",
-        description: "Prepare a short report about applications of AI.",
-        dueDate: "2026-12-22",
-        completed: false
-    },
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-    {
-        id: 3,
-        title: "Integration Worksheet",
-        course: "MTH101",
-        description: "Solve the assigned integration questions.",
-        dueDate: "2026-12-25",
-        completed: true
-    }
-
-];
-
-// Get HTML elements
+// HTML elements
+const showAssignmentForm = document.getElementById("showAssignmentForm");
+const cancelAssignmentForm = document.getElementById("cancelAssignmentForm");
+const assignmentFormSection = document.getElementById("assignmentFormSection");
+const assignmentForm = document.getElementById("assignmentForm");
 const assignmentList = document.getElementById("assignmentList");
+const assignmentCourse = document.getElementById("assignmentCourse");
 
-const showAssignmentForm =
-    document.getElementById("showAssignmentForm");
+// Summary elements
+const totalAssignments = document.getElementById("totalAssignments");
+const pendingAssignments = document.getElementById("pendingAssignments");
+const completedAssignments = document.getElementById("completedAssignments");
 
-const cancelAssignmentForm =
-    document.getElementById("cancelAssignmentForm");
+// Store loaded courses
+let courses = [];
 
-const assignmentFormSection =
-    document.getElementById("assignmentFormSection");
+// Load courses from Firestore into the dropdown
+async function loadCourses() {
+    try {
+        const snapshot = await getDocs(collection(db, "courses"));
 
-const assignmentForm =
-    document.getElementById("assignmentForm");
+        courses = [];
 
-// Course names
-const courseNames = {
-    CS101: "Programming Fundamentals",
-    CS150: "ICT and AI",
-    MTH101: "Calculus",
-    ENG101: "English"
-};
+        assignmentCourse.innerHTML =
+            '<option value="">Select a course</option>';
 
-// Display all assignments
-function displayAssignments() {
+        snapshot.forEach(function(courseDocument) {
+            const course = courseDocument.data();
 
-    assignmentList.innerHTML = "";
+            courses.push(course);
 
-    for (let i = 0; i < assignments.length; i++) {
+            const option = document.createElement("option");
+            option.value = course.code;
+            option.textContent = course.name + " (" + course.code + ")";
 
-        const assignment = assignments[i];
+            assignmentCourse.appendChild(option);
+        });
 
-        const card = document.createElement("div");
-        card.className = "assignment-card";
-
-        const title = document.createElement("h3");
-        title.textContent = assignment.title;
-
-        const course = document.createElement("p");
-        course.textContent =
-            "Course: " + courseNames[assignment.course];
-
-        const description = document.createElement("p");
-        description.textContent = assignment.description;
-
-        const dueDate = document.createElement("p");
-        dueDate.textContent = "Due Date: " + assignment.dueDate;
-
-        const status = document.createElement("span");
-
-        if (assignment.completed) {
-
-            status.className = "assignment-status completed-status";
-            status.textContent = "Completed";
-
-        } else {
-
-            status.className = "assignment-status pending-status";
-            status.textContent = "Pending";
-
+        if (courses.length === 0) {
+            assignmentCourse.innerHTML =
+                '<option value="">No courses available - add a course first</option>';
         }
 
-        card.appendChild(title);
-        card.appendChild(course);
-        card.appendChild(description);
-        card.appendChild(dueDate);
-        card.appendChild(status);
-
-        // Add completion button only for pending assignments
-        if (!assignment.completed) {
-
-            const completeButton = document.createElement("button");
-
-            completeButton.textContent = "Mark as Completed";
-            completeButton.className = "complete-assignment-btn";
-
-            completeButton.addEventListener("click", function () {
-
-                assignment.completed = true;
-
-                displayAssignments();
-
-            });
-
-            card.appendChild(completeButton);
-
-        }
-
-        assignmentList.appendChild(card);
-
+    } catch (error) {
+        console.error("Error loading courses:", error);
+        alert("Could not load courses: " + error.message);
     }
-
-    updateAssignmentSummary();
-
 }
 
-// Update assignment counts
-function updateAssignmentSummary() {
+// Display an assignment card
+function displayAssignment(assignment, assignmentId) {
+    const card = document.createElement("div");
+    card.className = "assignment-card";
 
-    let pending = 0;
-    let completed = 0;
+    const title = document.createElement("h3");
+    title.textContent = assignment.title;
 
-    for (let i = 0; i < assignments.length; i++) {
+    const course = document.createElement("p");
+    course.textContent =
+        "Course: " + assignment.courseName + " (" + assignment.courseCode + ")";
 
-        if (assignments[i].completed) {
-            completed++;
-        } else {
-            pending++;
-        }
+    const description = document.createElement("p");
+    description.textContent = assignment.description;
 
+    const dueDate = document.createElement("p");
+    dueDate.textContent = "Due Date: " + assignment.dueDate;
+
+    const status = document.createElement("span");
+    status.className =
+        assignment.status === "Completed"
+            ? "status completed"
+            : "status pending";
+
+    status.textContent = assignment.status;
+
+    card.appendChild(title);
+    card.appendChild(course);
+    card.appendChild(description);
+    card.appendChild(dueDate);
+    card.appendChild(status);
+
+    if (assignment.status !== "Completed") {
+        const completeButton = document.createElement("button");
+
+        completeButton.type = "button";
+        completeButton.textContent = "Mark as Completed";
+        completeButton.className = "complete-btn";
+
+        completeButton.addEventListener("click", function() {
+            markCompleted(assignmentId);
+        });
+
+        card.appendChild(completeButton);
     }
 
-    document.getElementById("totalAssignments").textContent =
-        assignments.length;
-
-    document.getElementById("pendingAssignments").textContent =
-        pending;
-
-    document.getElementById("completedAssignments").textContent =
-        completed;
-
+    assignmentList.appendChild(card);
 }
 
-// Show the add assignment form
-showAssignmentForm.addEventListener("click", function () {
+// Load assignments from Firestore
+async function loadAssignments() {
+    try {
+        const snapshot = await getDocs(collection(db, "assignments"));
 
-    assignmentFormSection.style.display = "block";
+        assignmentList.innerHTML = "";
 
-    assignmentFormSection.scrollIntoView({
-        behavior: "smooth"
+        let total = 0;
+        let pending = 0;
+        let completed = 0;
+
+        snapshot.forEach(function(assignmentDocument) {
+            const assignment = assignmentDocument.data();
+
+            displayAssignment(assignment, assignmentDocument.id);
+
+            total++;
+
+            if (assignment.status === "Completed") {
+                completed++;
+            } else {
+                pending++;
+            }
+        });
+
+        totalAssignments.textContent = total;
+        pendingAssignments.textContent = pending;
+        completedAssignments.textContent = completed;
+
+        if (total === 0) {
+            const message = document.createElement("p");
+            message.textContent = "No assignments have been added yet.";
+            assignmentList.appendChild(message);
+        }
+
+    } catch (error) {
+        console.error("Error loading assignments:", error);
+        alert("Could not load assignments: " + error.message);
+    }
+}
+
+// Show assignment form
+if (showAssignmentForm) {
+    showAssignmentForm.addEventListener("click", function() {
+        assignmentFormSection.style.display = "block";
+
+        assignmentFormSection.scrollIntoView({
+            behavior: "smooth"
+        });
     });
+}
 
-});
-
-// Cancel the form
-cancelAssignmentForm.addEventListener("click", function () {
-
-    assignmentFormSection.style.display = "none";
-
-    assignmentForm.reset();
-
-});
+// Hide assignment form
+if (cancelAssignmentForm) {
+    cancelAssignmentForm.addEventListener("click", function() {
+        assignmentFormSection.style.display = "none";
+        assignmentForm.reset();
+    });
+}
 
 // Add a new assignment
-assignmentForm.addEventListener("submit", function (event) {
+if (assignmentForm) {
+    assignmentForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-    event.preventDefault();
+        const title =
+            document.getElementById("assignmentTitle").value.trim();
 
-    const title =
-        document.getElementById("assignmentTitle").value.trim();
+        const courseCode = assignmentCourse.value;
 
-    const course =
-        document.getElementById("assignmentCourse").value;
+        const description =
+            document.getElementById("assignmentDescription").value.trim();
 
-    const description =
-        document.getElementById("assignmentDescription").value.trim();
+        const dueDate =
+            document.getElementById("assignmentDueDate").value;
 
-    const dueDate =
-        document.getElementById("assignmentDueDate").value;
+        const selectedCourse = courses.find(function(course) {
+            return course.code === courseCode;
+        });
 
-    // Add the new assignment
-    const newAssignment = {
+        if (!title || !courseCode || !description || !dueDate) {
+            alert("Please complete all assignment fields.");
+            return;
+        }
 
-        id: Date.now(),
-        title: title,
-        course: course,
-        description: description,
-        dueDate: dueDate,
-        completed: false
+        if (!selectedCourse) {
+            alert("Please select a valid course.");
+            return;
+        }
 
-    };
+        try {
+            await addDoc(collection(db, "assignments"), {
+                title: title,
+                courseCode: courseCode,
+                courseName: selectedCourse.name,
+                description: description,
+                dueDate: dueDate,
+                status: "Pending",
+                createdBy: auth.currentUser.uid,
+                createdAt: serverTimestamp()
+            });
 
-    assignments.push(newAssignment);
+            assignmentForm.reset();
+            assignmentFormSection.style.display = "none";
 
-    // Update the page
-    displayAssignments();
+            await loadAssignments();
 
-    // Reset and hide the form
-    assignmentForm.reset();
+            alert("Assignment added successfully!");
 
-    assignmentFormSection.style.display = "none";
+        } catch (error) {
+            console.error("Error adding assignment:", error);
+            alert("Could not add assignment: " + error.message);
+        }
+    });
+}
 
-    alert("Assignment added successfully!");
+// Mark assignment as completed
+async function markCompleted(assignmentId) {
+    try {
+        await updateDoc(doc(db, "assignments", assignmentId), {
+            status: "Completed",
+            completedAt: serverTimestamp()
+        });
 
+        await loadAssignments();
+
+        alert("Assignment marked as completed!");
+
+    } catch (error) {
+        console.error("Error updating assignment:", error);
+        alert("Could not update assignment: " + error.message);
+    }
+}
+
+// Check login and load data
+onAuthStateChanged(auth, async function(user) {
+    if (user) {
+        await loadCourses();
+        await loadAssignments();
+    } else {
+        window.location.replace("login.html");
+    }
 });
-
-// Set the minimum due date to today
-const today = new Date().toISOString().split("T")[0];
-
-document.getElementById("assignmentDueDate").min = today;
-
-// Display assignments when the page opens
-displayAssignments();

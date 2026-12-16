@@ -15,22 +15,26 @@
     <div class="dashboard">
 
         <!-- Sidebar -->
-        <aside class="sidebar">
+        
+<aside class="sidebar">
 
-            <h2>ITU Connect</h2>
-            <p class="sidebar-subtitle">Learning Management System</p>
+    <div class="sidebar-header">
+        <h2>ITU Connect</h2>
+        <p>Student Portal</p>
+    </div>
 
-            <nav>
-                <a href="index.html">Dashboard</a>
-                <a href="courses.html">My Courses</a>
-                <a href="assignments.html" class="active">Assignments</a>
-                <a href="index.html#announcements">Announcements</a>
-                <a href="index.html#profile">My Profile</a>
-            </nav>
+    <nav class="sidebar-nav">
+        <a href="index.html">Dashboard</a>
+        <a href="courses.html">Courses</a>
+        <a href="assignments.html" class="active">Assignments</a>
+    </nav>
 
-            <a href="login.html" class="logout-link">Logout</a>
+    <div class="sidebar-footer">
+        <a href="#" id="logoutButton">Logout</a>
+    </div>
 
-        </aside>
+</aside>
+
 
         <!-- Main Content -->
         <main class="main-content">
@@ -162,7 +166,32 @@
 
     </div>
 
-    <script src="js/assignments.js"></script>
+  
+<script type="module" src="js/assignments.js"></script>
+
+<script type="module">
+    import { auth } from "./js/firebase.js";
+
+    import {
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const logoutButton = document.getElementById("logoutButton");
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", async function (event) {
+            event.preventDefault();
+
+            try {
+                await signOut(auth);
+                window.location.href = "login.html";
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Could not log out. Please try again.");
+            }
+        });
+    }
+</script>
 
 </body>
 </html>

@@ -1,107 +1,188 @@
 
-// Get HTML elements
+import { auth, db } from "./firebase.js";
+
+import {
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    where,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 const showFormBtn = document.getElementById("showFormBtn");
 const cancelFormBtn = document.getElementById("cancelFormBtn");
-
 const courseFormSection = document.getElementById("courseFormSection");
 const addCourseForm = document.getElementById("addCourseForm");
-
 const courseList = document.getElementById("courseList");
 
-// Show the course form
-showFormBtn.addEventListener("click", function () {
+const defaultCourses = [
+    {
+        name: "Programming Fundamentals",
+        code: "CS101",
+        instructor: "Dr. Umar Suleman",
+        description: "Introduction to programming concepts, problem solving and C++."
+    },
+    {
+        name: "ICT and AI",
+        code: "CS150",
+        instructor: "Professor Sarfraz Raza",
+        description: "Introduction to information and communication technology and artificial intelligence."
+    },
+    {
+        name: "Calculus",
+        code: "MTH101",
+        instructor: "Miss Zahra Zulfiqar",
+        description: "Study of limits, derivatives and integrals."
+    },
+    {
+        name: "English",
+        code: "ENG101",
+        instructor: "Abdul Aziz Mufti",
+        description: "Development of English language and communication skills."
+    }
+];
 
-    courseFormSection.style.display = "block";
+// Add the initial courses only if the database is empty.
+async function seedCourses() {
+    const snapshot = await getDocs(collection(db, "courses"));
 
-    courseFormSection.scrollIntoView({
-        behavior: "smooth"
-    });
-
-});
-
-// Hide the course form
-cancelFormBtn.addEventListener("click", function () {
-
-    courseFormSection.style.display = "none";
-
-    addCourseForm.reset();
-
-});
-
-// Save a new course
-addCourseForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    // Get information from input fields
-    const courseName = document.getElementById("courseName").value.trim();
-    const courseCode = document.getElementById("courseCode").value.trim().toUpperCase();
-    const instructor = document.getElementById("instructor").value.trim();
-    const description = document.getElementById("courseDescription").value.trim();
-
-    // Check whether the course code already exists
-    const existingCourses = document.querySelectorAll(".course-code");
-
-    for (let i = 0; i < existingCourses.length; i++) {
-
-        if (existingCourses[i].textContent.trim().toUpperCase() === courseCode) {
-
-            alert("A course with this code already exists!");
-            return;
-
-        }
-
+    if (!snapshot.empty) {
+        return;
     }
 
-    // Create a new course card
-    const courseCard = document.createElement("div");
+    for (const course of defaultCourses) {
+        await addDoc(collection(db, "courses"), {
+            ...course,
+            createdAt: serverTimestamp()
+        });
+    }
+}
 
-    courseCard.className = "course-card";
+function displayCourse(course, id) {
+    const card = document.createElement("div");
+    card.className = "course-card";
 
-    // Create course code
-    const code = document.createElement("span");
-
+    const code = document.createElement("p");
     code.className = "course-code";
-    code.textContent = courseCode;
+    code.textContent = course.code;
 
-    // Create course name
     const name = document.createElement("h3");
+    name.textContent = course.name;
 
-    name.textContent = courseName;
+    const description = document.createElement("p");
+    description.textContent = course.description || "No description available.";
 
-    // Create course description
-    const courseDescription = document.createElement("p");
+    const instructor = document.createElement("p");
+    instructor.textContent = "Instructor: " + course.instructor;
 
-    courseDescription.textContent = description;
-
-    // Create instructor information
-    const teacher = document.createElement("p");
-
-    teacher.className = "course-instructor";
-    teacher.textContent = "Instructor: " + instructor;
-
-    // Create View Details link
     const detailsLink = document.createElement("a");
+    detailsLink.href = "course-details.html?code=" +
+        encodeURIComponent(course.code);
+    detailsLink.textContent = "View Details";
 
-    detailsLink.href = "course-details.html?code=" + encodeURIComponent(courseCode);
-    detailsLink.textContent = "View Details →";
+    card.appendChild(code);
+    card.appendChild(name);
+    card.appendChild(description);
+    card.appendChild(instructor);
+    card.appendChild(detailsLink);
 
-    // Add all elements to the course card
-    courseCard.appendChild(code);
-    courseCard.appendChild(name);
-    courseCard.appendChild(courseDescription);
-    courseCard.appendChild(teacher);
-    courseCard.appendChild(detailsLink);
+    courseList.appendChild(card);
+}
 
-    // Display the new course
-    courseList.appendChild(courseCard);
+async function loadCourses() {
+    courseList.innerHTML = "";
 
-    // Clear the form
-    addCourseForm.reset();
+    const snapshot = await getDocs(collection(db, "courses"));
 
-    // Hide the form
-    courseFormSection.style.display = "none";
+    if (snapshot.empty) {
+        courseList.textContent = "No courses available.";
+        return;
+    }
 
-    alert("Course added successfully!");
+    snapshot.forEach(function (courseDocument) {
+        displayCourse(courseDocument.data(), courseDocument.id);
+    });
+}
 
+if (showFormBtn) {
+    showFormBtn.addEventListener("click", function () {
+        courseFormSection.style.display = "block";
+    });
+}
+
+if (cancelFormBtn) {
+    cancelFormBtn.addEventListener("click", function () {
+        courseFormSection.style.display = "none";
+        addCourseForm.reset();
+    });
+}
+
+if (addCourseForm) {
+    addCourseForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("courseName").value.trim();
+        const code = document.getElementById("courseCode").value.trim().toUpperCase();
+        const instructor = document.getElementById("instructor").value.trim();
+        const description = document.getElementById("courseDescription").value.trim();
+
+        if (!name || !code || !instructor || !description) {
+            alert("Please fill in all course fields.");
+            return;
+        }
+
+        try {
+            const existingCourse = query(
+                collection(db, "courses"),
+                where("code", "==", code)
+            );
+
+            const duplicateCheck = await getDocs(existingCourse);
+
+            if (!duplicateCheck.empty) {
+                alert("A course with this code already exists.");
+                return;
+            }
+
+            await addDoc(collection(db, "courses"), {
+                name: name,
+                code: code,
+                instructor: instructor,
+                description: description,
+                createdAt: serverTimestamp()
+            });
+
+            addCourseForm.reset();
+            courseFormSection.style.display = "none";
+
+            await loadCourses();
+
+            alert("Course added successfully!");
+
+        } catch (error) {
+            console.error("Error adding course:", error);
+            alert("Could not add the course. Check your Firestore setup and rules.");
+        }
+    });
+}
+
+onAuthStateChanged(auth, async function (user) {
+    if (!user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    try {
+        await seedCourses();
+        await loadCourses();
+    } catch (error) {
+        console.error("Error loading courses:", error);
+        courseList.textContent =
+            "Could not load courses. Check your Firestore database and security rules.";
+    }
 });
