@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ITU Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>ITU Connect</h2>
+            <p class="sidebar-subtitle">Learning Management System</p>
+
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#courses">My Courses</a>
+                <a href="#assignments">Assignments</a>
+                <a href="#announcements">Announcements</a>
+                <a href="#profile">My Profile</a>
+            </nav>
+
+            <a href="login.html" class="logout-link">Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header" id="dashboard">
+                <div>
+                    <h1>Welcome Back, Student!</h1>
+                    <p>Here's an overview of your learning activities.</p>
+                </div>
+                <div class="student-avatar">S</div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+                <div class="summary-card">
+                    <h3>Enrolled Courses</h3>
+                    <p class="number">4</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Pending Assignments</h3>
+                    <p class="number">3</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Completed Assignments</h3>
+                    <p class="number">8</p>
+                </div>
+            </section>
+
+            <!-- Courses -->
+            <section class="dashboard-section" id="courses">
+                <h2>My Courses</h2>
+
+                <div class="course-grid">
+                    <div class="course-card">
+                        <span class="course-code">CS101</span>
+                        <h3>Programming Fundamentals</h3>
+                        <p>Introduction to programming and problem solving.</p>
+                        <a href="#courses">View Course</a>
+                    </div>
+
+                    <div class="course-card">
+                        <span class="course-code">CS150</span>
+                        <h3>ICT and AI</h3>
+                        <p>Understanding information technology and AI.</p>
+                        <a href="#courses">View Course</a>
+                    </div>
+
+                    <div class="course-card">
+                        <span class="course-code">MTH101</span>
+                        <h3>Calculus</h3>
+                        <p>Fundamental concepts of differential calculus.</p>
+                        <a href="#courses">View Course</a>
+                    </div>
+
+                    <div class="course-card">
+                        <span class="course-code">ENG101</span>
+                        <h3>English</h3>
+                        <p>Communication and academic writing skills.</p>
+                        <a href="#courses">View Course</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Assignments -->
+            <section class="dashboard-section" id="assignments">
+                <h2>Upcoming Assignments</h2>
+
+                <div class="assignment-list">
+                    <div class="assignment-item">
+                        <div>
+                            <h3>Programming Task 03</h3>
+                            <p>Programming Fundamentals</p>
+                        </div>
+                        <span class="status pending">Pending</span>
+                    </div>
+
+                    <div class="assignment-item">
+                        <div>
+                            <h3>AI Research Report</h3>
+                            <p>ICT and AI</p>
+                        </div>
+                        <span class="status pending">Pending</span>
+                    </div>
+
+                    <div class="assignment-item">
+                        <div>
+                            <h3>Calculus Worksheet</h3>
+                            <p>Calculus</p>
+                        </div>
+                        <span class="status completed">Completed</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Announcements -->
+            <section class="dashboard-section" id="announcements">
+                <h2>Latest Announcements</h2>
+
+                <div class="announcement">
+                    <h3>Assignment Submission Reminder</h3>
+                    <p>Please check your course assignments for upcoming deadlines.</p>
+                    <small>Sample announcement</small>
+                </div>
+
+                <div class="announcement">
+                    <h3>Welcome to ITU Connect</h3>
+                    <p>Use this platform to access your courses and learning activities.</p>
+                    <small>Sample announcement</small>
+                </div>
+            </section>
+
+            <!-- Profile -->
+            <section class="dashboard-section" id="profile">
+                <h2>Student Profile</h2>
+                <div class="announcement">
+                    <p><strong>Name:</strong> Student</p>
+                    <p><strong>University:</strong> Information Technology University</p>
+                    <p><strong>Role:</strong> Student</p>
+                </div>
+            </section>
+
+            <footer>
+                <p>ITU Connect | Student Learning Portal</p>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
