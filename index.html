@@ -19,27 +19,32 @@
             <nav>
                 <a href="#dashboard" class="active">Dashboard</a>
                 <a href="courses.html">My Courses</a>
-                <a href="#assignments">Assignments</a>
+                <a href="assignments.html">Assignments</a>
                 <a href="#announcements">Announcements</a>
                 <a href="#profile">My Profile</a>
             </nav>
 
-            <a href="login.html" class="logout-link">Logout</a>
+            <button id="logoutButton" class="logout-link">
+                Logout
+            </button>
         </aside>
 
         <!-- Main Content -->
         <main class="main-content">
 
+            <!-- Header -->
             <header class="dashboard-header" id="dashboard">
                 <div>
-                    <h1>Welcome Back, Student!</h1>
+                    <h1 id="welcomeMessage">Welcome Back!</h1>
                     <p>Here's an overview of your learning activities.</p>
                 </div>
-                <div class="student-avatar">S</div>
+
+                <div class="student-avatar" id="studentAvatar">S</div>
             </header>
 
             <!-- Summary Cards -->
             <section class="summary-cards">
+
                 <div class="summary-card">
                     <h3>Enrolled Courses</h3>
                     <p class="number">4</p>
@@ -54,6 +59,7 @@
                     <h3>Completed Assignments</h3>
                     <p class="number">8</p>
                 </div>
+
             </section>
 
             <!-- Courses -->
@@ -61,33 +67,35 @@
                 <h2>My Courses</h2>
 
                 <div class="course-grid">
+
                     <div class="course-card">
                         <span class="course-code">CS101</span>
                         <h3>Programming Fundamentals</h3>
                         <p>Introduction to programming and problem solving.</p>
-                        <a href="#courses">View Course</a>
+                        <a href="course-details.html?code=CS101">View Course</a>
                     </div>
 
                     <div class="course-card">
                         <span class="course-code">CS150</span>
                         <h3>ICT and AI</h3>
                         <p>Understanding information technology and AI.</p>
-                        <a href="#courses">View Course</a>
+                        <a href="course-details.html?code=CS150">View Course</a>
                     </div>
 
                     <div class="course-card">
                         <span class="course-code">MTH101</span>
                         <h3>Calculus</h3>
                         <p>Fundamental concepts of differential calculus.</p>
-                        <a href="#courses">View Course</a>
+                        <a href="course-details.html?code=MTH101">View Course</a>
                     </div>
 
                     <div class="course-card">
                         <span class="course-code">ENG101</span>
                         <h3>English</h3>
                         <p>Communication and academic writing skills.</p>
-                        <a href="#courses">View Course</a>
+                        <a href="course-details.html?code=ENG101">View Course</a>
                     </div>
+
                 </div>
             </section>
 
@@ -96,6 +104,7 @@
                 <h2>Upcoming Assignments</h2>
 
                 <div class="assignment-list">
+
                     <div class="assignment-item">
                         <div>
                             <h3>Programming Task 03</h3>
@@ -119,7 +128,12 @@
                         </div>
                         <span class="status completed">Completed</span>
                     </div>
+
                 </div>
+
+                <p>
+                    <a href="assignments.html">Manage All Assignments</a>
+                </p>
             </section>
 
             <!-- Announcements -->
@@ -142,19 +156,73 @@
             <!-- Profile -->
             <section class="dashboard-section" id="profile">
                 <h2>Student Profile</h2>
+
                 <div class="announcement">
-                    <p><strong>Name:</strong> Student</p>
+                    <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
                     <p><strong>University:</strong> Information Technology University</p>
                     <p><strong>Role:</strong> Student</p>
                 </div>
             </section>
 
+            <!-- Footer -->
             <footer>
                 <p>ITU Connect | Student Learning Portal</p>
             </footer>
 
         </main>
     </div>
+
+    <!-- Firebase Authentication -->
+    <script type="module">
+        import { auth } from "./js/firebase.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        const welcomeMessage = document.getElementById("welcomeMessage");
+        const studentAvatar = document.getElementById("studentAvatar");
+        const profileName = document.getElementById("profileName");
+        const profileEmail = document.getElementById("profileEmail");
+        const logoutButton = document.getElementById("logoutButton");
+
+        // Check whether the student is logged in
+        onAuthStateChanged(auth, function(user) {
+
+            if (user) {
+                const name = user.displayName || "Student";
+
+                welcomeMessage.textContent = "Welcome Back, " + name + "!";
+                studentAvatar.textContent = name.charAt(0).toUpperCase();
+
+                profileName.textContent = name;
+                profileEmail.textContent = user.email || "Not available";
+
+            } else {
+                window.location.replace("login.html");
+            }
+
+        });
+
+        // Logout
+        logoutButton.addEventListener("click", async function() {
+
+            try {
+                const { signOut } = await import(
+                    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"
+                );
+
+                await signOut(auth);
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+                alert("Logout failed: " + error.message);
+            }
+
+        });
+    </script>
 
 </body>
 </html>

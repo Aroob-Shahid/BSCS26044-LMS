@@ -7,32 +7,29 @@
     <title>Login | ITU Connect</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <div class="login-container">
+    <div class="auth-container">
+        <div class="auth-box">
 
-        <div class="login-box">
             <h1>ITU Connect</h1>
-            <p class="subtitle">Learning Management System</p>
-
-            <h2>Welcome Back!</h2>
-            <p class="description">Sign in to continue to your account.</p>
+            <h2>Student Login</h2>
+            <p>Login to access your learning dashboard.</p>
 
             <form id="loginForm">
 
-                <label for="email">Email Address</label>
                 <input
                     type="email"
                     id="email"
-                    placeholder="Enter your email"
+                    placeholder="Email Address"
                     required
                 >
 
-                <label for="password">Password</label>
                 <input
                     type="password"
                     id="password"
-                    placeholder="Enter your password"
+                    placeholder="Password"
                     required
                 >
 
@@ -40,14 +37,15 @@
 
             </form>
 
-            <p class="register-link">
+            <p>
                 Don't have an account?
                 <a href="register.html">Create Account</a>
             </p>
 
         </div>
-
     </div>
+
+    <script type="module" src="js/auth.js"></script>
 
 </body>
 </html>
